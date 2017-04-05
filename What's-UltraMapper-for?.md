@@ -17,7 +17,7 @@ To get a deep copy of an object you have **two alternatives**:
 
 ## More than a cloner: UltraMapper
 
-**If there's only one type involved**, things are easy because each member's name and type are always known to match and deep copying is an easier task. If we could handle only this scenario, **we could talk about a cloner**.
+If there's **only one type involved**, things are easy because each member's name and type are always known to match and deep copying is an easier task. If we could handle only this scenario, **we could talk about a cloner**.
 
 But what if you **need to transform your instance of type T into an instance of type V which has different member names and types**? UltraMapper can also handle this scenario.
 
