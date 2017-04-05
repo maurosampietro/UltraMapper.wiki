@@ -1,4 +1,65 @@
+UltraMapper resolves all type-mappings at runtime. 
+No registration step is ever required.
+Each type-to-type pair is resolved only once.
 
-Welcome to the UltraMapper wiki.
 
-Here you will find useful information to undertand and get started using UltraMapper.
+UltraMapper supports both manual and by-convention mapping.
+By default UltraMapper will try to pair-up members that match their name exactly or that append 'Dto' or 'DataTransferObject' to that target member name. To learn more about conventions read here.
+
+Suppose we are working with the following classes and one instance:
+
+````c#
+public class Person
+{
+    public string FirstName { get; set; }
+    public string LastName { get; set; }
+    public float Height { get; set; }
+    public float Weight { get; set; }
+}
+
+Person personInstance = new Person()
+{
+    FirstName = "Mauro",
+    LastName = "Sampietro",
+    Height = 165.5, //cm
+    Weight = 67.0,  //kg
+};
+````
+
+## Cloning
+
+To create a copy of an instance:
+
+````c#
+var mapper = new UltraMapper();
+Person clonedPerson = mapper.Map( person );
+````
+
+To copy onto an existing instance:
+
+````c#
+var mapper = new UltraMapper();
+
+Person clonedPerson = new Person();
+mapper.Map( person, clonedPerson );
+````
+
+
+
+## Mapping to a different type
+
+To get the instance of type 'Person' mapped to an instance of type 'PersonDto' no configuration is needed because of conventions. Notice that 'PersonDto' members' names end with 'Dto' or 'DataTransferObject' and that Heigh and Weight are declared with different types.
+
+````c#
+private class PersonDto
+{
+    public string FirstNameDto { get; set; }
+    public string LastNameDataTransferObject { get; set; }
+    public int HeightDataTransferObject { get; set; }
+    public int WeightDto { get; set; }
+}
+
+var mapper = new UltraMapper();
+PersonDto clonedPerson2 = mapper.Map<PersonDto>( person );
+````
+
