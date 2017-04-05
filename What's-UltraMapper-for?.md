@@ -3,7 +3,7 @@
 If you had, you should know that the only support from the .NET framework is provided by the **MemberwiseClone** method. 
 **MemberwiseClone** performs a bit-by-bit copy for value types, but **only copies the reference of reference types**.
 
-This kind of copy is known as '**Shallow copy**' and it means that **every reference field of the object being cloned will share the same reference with the cloned object**. As a result, subsequent manipulations of the instances will affect both instances.
+This kind of copy is known as '**Shallow copy**' and it means that **every reference field of the object being cloned will share the same reference with the cloned object**. As a result, subsequent manipulations of any of the two instances will affect both instances.
 
 ## So, how do i get a real copy of an object?
 
