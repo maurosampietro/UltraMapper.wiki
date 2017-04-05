@@ -1,0 +1,1 @@
+Manual configuration of type and member mappings
