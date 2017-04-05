@@ -1,5 +1,6 @@
-## Have you ever had the need to copy an object? 
+## What's UltraMapper for?
 
+Have you ever had the need to copy an object? 
 If you had, you should know that the only support from the .NET framework is provided by the **MemberwiseClone** method. 
 **MemberwiseClone** performs a bit-by-bit copy for value types, but **only copies the reference of reference types**.
 
