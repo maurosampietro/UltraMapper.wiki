@@ -21,8 +21,8 @@ If there's **only one type involved**, things are easy because each member's nam
 
 But what if you **need to transform your instance of type T into an instance of type V which has different member names and types**? UltraMapper can also handle this scenario.
 
-You can configure member mappings manually to inform from where to read and where to write values.
-By default some conventions are used to avoid the need to explicitly define member mappings.
+You can **configure member mappings manually** to inform from where to read and where to write values.
+By default **naming conventions** are used to avoid the need to explicitly define member mappings.
 Common type-to-type conversion are natively supported and you can provide your own.
 
 
