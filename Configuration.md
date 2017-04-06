@@ -1,4 +1,4 @@
-The `Configuration` class holds all the information needed to perform a mapping.  
+The `Configuration` class holds all the information needed to generate mapping expressions and perform a mapping.  
 The user can override default settings and convention-resolved mappings and can define new mappings.
 
 Tipically, you configure UltraMapper directly while instantiating a mapper like this:
@@ -15,13 +15,13 @@ UltraMapper provides 3 layers of configuration:
 * Type configuration
 * Member configuration
 
-**Member-mapping** specific options have priority **over type-mapping** specific options that in turn, have priority **over global options**.
+**Member-mapping** specific options have priority **over type-mapping** specific options, that in turn, have priority **over global options**.
 
 ### Sharing the same configuration
 Each time you create a new `UltraMapper` instance, a new configuration is created as well.  
 
 If you need to share the same configuration over multiple `UltraMapper` instances,  
-create a new `Configuration` instance and then pass it to the mappers. 
+create a new `Configuration` instance and then pass it to the mappers.
 
 ````c#
 var configuration = new Configuration( cfg =>{...} );
@@ -29,7 +29,6 @@ var configuration = new Configuration( cfg =>{...} );
 var mapper1 = new UltraMapper( configuration );
 var mapper2 = new UltraMapper( configuration );
 ````
-
 
 ### Globally ignoring conventions
 
