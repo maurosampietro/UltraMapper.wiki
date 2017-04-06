@@ -95,3 +95,6 @@ var mapper = new UltraMapper( cfg =>
        .MapMember( s => s.SourceList, t => TargetList )        
 } );
 ````
+
+### Ignoring members
+
