@@ -29,7 +29,7 @@ UltraMapper provides 3 layers of configuration:
 
 **Member-mapping** specific options have priority **over type-mapping** specific options, that in turn, have priority **over global options**.
 
-Example - override an option:
+### Setting and overriding an option
 
 ````c#
 var mapper = new UltraMapper( cfg =>
@@ -58,25 +58,6 @@ In the above example an hypothetical `Option1` is enabled globally. This **affec
 * If set to `true` only **explicitly user-defined member-mapping**s are taken into account in the mapping process and **members-mappings resolved by convention are ignored**. (Convention are disabled)   
 
 * if set to False, user-defined and convention resolved mappings are taken into account. (Convention are enabled)   
-
-Example - globally ignore conventions:
-````c#
-var mapper = new UltraMapper( cfg =>
-{
-    cfg.IgnoreMemberMappingResolvedByConvention = true;
-} );
-````
-
-Example - ignore conventions on a specific type-mapping:
-````c#
-var mapper = new UltraMapper( cfg =>
-{
-    cfg.MapTypse<SourceType,TargetType>( typeMappingConfig =>
-    {
-       typeConfig.IgnoreMemberMappingResolvedByConvention = true;
-    } );
-} );
-````
 
 * **ReferenceMappingStrategy** (Available globally, type-mapping and member-mapping level):    
 
