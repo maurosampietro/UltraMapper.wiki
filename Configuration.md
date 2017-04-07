@@ -1,4 +1,4 @@
-The `Configuration` class holds information about convention resolved mapping, user-defined mappings and options
+The `Configuration` class holds information about convention resolved mapping, user-defined mappings and options.   
 Tipically, you configure UltraMapper directly while instantiating a mapper like this:
 
 ````c#
@@ -9,7 +9,7 @@ var mapper = new UltraMapper( cfg =>{...} );
 If you need to share the same configuration over multiple `UltraMapper` instances,  
 create a new `Configuration` instance and then pass it to the mappers.
 
-This way you will avoid the need to process, build and compile each mapping again.
+This way you will avoid the need to process, build and compile each mapping multiple times.
 
 ````c#
 var configuration = new Configuration( cfg =>{...} );
@@ -41,10 +41,9 @@ var mapper = new UltraMapper( cfg =>
 } );
 ````
 
-In the above example an hypothetical `Option1` is enabled globally. This affects any type-mapping and member-mapping.   
-
-`SourceType -> TargetType` type-mapping overrides the global behavior for all its members by setting `Option1` to `false`.   
-`SourceMember -> TargetMember` member-mapping, overrides its declaring type-mapping by setting `Option1` back to `true`.
+In the above example an hypothetical `Option1` is enabled globally. This **affects any type-mapping and member-mapping**.  
+`SourceType -> TargetType` type-mapping **overrides the global behavior** for all its members by setting `Option1` to `false`.   
+`SourceMember -> TargetMember` member-mapping, **overrides its declaring type-mapping behavior** by setting `Option1` back to `true`.
 
 ## Options
 
