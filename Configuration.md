@@ -88,13 +88,6 @@ In the above example an hypothetical `Option1` is enabled globally. This **affec
     - If set to 'True' the mapping is not taken into account
     - If set to 'False' the mapping is taken into account
 
-### Ignoring conventions on a specific type-mapping
-
-Through the Configuration class you can turn on and off the convention resolvers for a specific type-mapping.  
-If set to `true` only **explicitly user-defined member-mapping**s are taken into account in the mapping process and **members-mappings resolved by convention are ignored**.  
-
-
-
 ### Custom converters
 
 If UltraMapper can't map between two types or if you want to provide a custom way to map between two types,
