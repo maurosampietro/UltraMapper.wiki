@@ -41,8 +41,10 @@ var mapper = new UltraMapper( cfg =>
 } );
 ````
 
-In the above example an hypothetical `Option1` is enabled globally. This **affects any type-mapping and member-mapping**.  
+In the above example an hypothetical `Option1` is enabled globally. This **affects any type-mapping and member-mapping**. 
+ 
 `SourceType -> TargetType` type-mapping **overrides the global behavior** for all its members by setting `Option1` to `false`.   
+
 `SourceMember -> TargetMember` member-mapping, **overrides its declaring type-mapping behavior** by setting `Option1` back to `true`.
 
 ## Options
