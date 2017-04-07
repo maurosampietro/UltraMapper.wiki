@@ -24,8 +24,8 @@ var mapper2 = new UltraMapper( configuration );
 UltraMapper provides 3 layers of configuration:
 
 * Global configuration
-* Type configuration
-* Member configuration
+* Type-mapping level configuration
+* Member-mapping level configuration
 
 **Member-mapping** specific options have priority **over type-mapping** specific options, that in turn, have priority **over global options**.
 
