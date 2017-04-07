@@ -1,13 +1,25 @@
-The `Configuration` class holds all the information needed to generate mapping expressions and perform a mapping.  
-The user can override default settings and convention-resolved mappings and can define new mappings.
-
+The `Configuration` class holds information about convention resolved mapping, user-defined mappings and options
 Tipically, you configure UltraMapper directly while instantiating a mapper like this:
 
 ````c#
 var mapper = new UltraMapper( cfg =>{...} );
 ````
 
-### Configuration overriding mechanism
+### Sharing the same configuration
+If you need to share the same configuration over multiple `UltraMapper` instances,  
+create a new `Configuration` instance and then pass it to the mappers.
+
+This way you will avoid the need to process, build and compile each mapping again.
+
+````c#
+var configuration = new Configuration( cfg =>{...} );
+
+var mapper1 = new UltraMapper( configuration );
+var mapper2 = new UltraMapper( configuration );
+````
+
+
+### Configuration override mechanism
 
 UltraMapper provides 3 layers of configuration:
 
@@ -17,24 +29,36 @@ UltraMapper provides 3 layers of configuration:
 
 **Member-mapping** specific options have priority **over type-mapping** specific options, that in turn, have priority **over global options**.
 
-### Sharing the same configuration
-Each time you create a new `UltraMapper` instance, a new configuration is created as well.  
-
-If you need to share the same configuration over multiple `UltraMapper` instances,  
-create a new `Configuration` instance and then pass it to the mappers.
+Example - override an option:
 
 ````c#
-var configuration = new Configuration( cfg =>{...} );
+var mapper = new UltraMapper( cfg =>
+{
+    cfg.Option1 = true;
 
-var mapper1 = new UltraMapper( configuration );
-var mapper2 = new UltraMapper( configuration );
+    cfg.MapType<SourceType,TargetType>( typeMappingConfig => typeConfig.Option1 = false )
+       .MapMember( s => s.SourceMember, t => t.TargetMember, memberMappingConfig => memberMappingConfig.Option1 = true );
+} );
 ````
 
-### Globally ignoring conventions
+In the above example an hypothetical `Option1` is enabled globally. This affects any type-mapping and member-mapping.   
 
-Through the Configuration class you can turn on and off the convention resolvers globally.  
-If set to `true` only **explicitly user-defined member-mapping**s are taken into account in the mapping process and **members-mappings resolved by convention are ignored**.
+`SourceType -> TargetType` type-mapping overrides the global behavior for all its members by setting `Option1` to `false`.   
+`SourceMember -> TargetMember` member-mapping, overrides its declaring type-mapping by setting `Option1` back to `true`.
 
+## Options
+
+`UltraMapper` provides just a few options:
+
+### IgnoreMemberMappingResolvedByConvention:   
+
+ This options is available globally and at type-mapping level.
+
+* If set to `true` only **explicitly user-defined member-mapping**s are taken into account in the mapping process and **members-mappings resolved by convention are ignored**. (Convention are disabled)   
+
+* if set to False, user-defined and convention resolved mappings are taken into account. (Convention are enabled)   
+
+Example - globally ignore conventions:
 ````c#
 var mapper = new UltraMapper( cfg =>
 {
@@ -42,11 +66,7 @@ var mapper = new UltraMapper( cfg =>
 } );
 ````
 
-### Ignoring conventions on a specific type-mapping
-
-Through the Configuration class you can turn on and off the convention resolvers for a specific type-mapping.  
-If set to `true` only **explicitly user-defined member-mapping**s are taken into account in the mapping process and **members-mappings resolved by convention are ignored**.  
-
+Example - ignore conventions on a specific type-mapping:
 ````c#
 var mapper = new UltraMapper( cfg =>
 {
@@ -56,6 +76,42 @@ var mapper = new UltraMapper( cfg =>
     } );
 } );
 ````
+
+* **ReferenceMappingStrategy** (Available globally, type-mapping and member-mapping level):    
+
+    - if set to `CREATE_NEW_INSTANCE`, each time a reference type is encountered, a new instance of that type 
+      is created and mapped, even if the target instance is not null.     
+
+    - If set to `USE_TARGET_INSTANCE_IF_NOT_NULL` a new instance of the type is created only if the reference is `NULL`.  
+
+* **CollectionMappingStrategies** (Available globally, type-mapping and member-mapping level):    
+
+    CollectionMappingStrategies are taken into account if `ReferenceMappingStrategy` is set to `USE_TARGET_INSTANCE_IF_NOT_NULL`.   
+    In all the cases, we keep using the exactly the reference available on the target. 
+
+    - if set to `MERGE`, each item of the source collection will be added to the target collection.
+
+    - If set to `RESET`, the target collection is cleared before adding items.    
+
+    - If set to `UPDATE`:    
+
+        - each source item matching a target item is updated    
+
+        - each source item non existing in the target collection is added   
+
+        - each target item non existing in the source collection is removed.
+
+* **Ignore** (Available at member-mapping level):    
+
+    - If set to 'True' the mapping is not taken into account
+    - If set to 'False' the mapping is taken into account
+
+### Ignoring conventions on a specific type-mapping
+
+Through the Configuration class you can turn on and off the convention resolvers for a specific type-mapping.  
+If set to `true` only **explicitly user-defined member-mapping**s are taken into account in the mapping process and **members-mappings resolved by convention are ignored**.  
+
+
 
 ### Custom converters
 
