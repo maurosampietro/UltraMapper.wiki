@@ -1,9 +1,6 @@
-UltraMapper resolves all type-mappings at runtime. 
-No registration step is ever required.
-Each type-to-type pair is resolved only once.
+UltraMapper supports both manual and by-convention mapping and resolves all type-mappings at runtime.   
+No registration step is ever required unless you need to override some setting.
 
-
-UltraMapper supports both manual and by-convention mapping.
 By default UltraMapper will try to pair-up members that match their name exactly or that append 'Dto' or 'DataTransferObject' to that target member name. To learn more about conventions read here.
 
 Suppose we are working with the following classes and one instance:
