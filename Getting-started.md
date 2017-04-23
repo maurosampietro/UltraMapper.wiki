@@ -29,7 +29,7 @@ To create a copy of an instance:
 
 ````c#
 var mapper = new UltraMapper();
-Person clonedPerson = mapper.Map( person );
+Person clonedPerson = mapper.Map( personInstance );
 ````
 
 To copy onto an existing instance:
@@ -38,7 +38,7 @@ To copy onto an existing instance:
 var mapper = new UltraMapper();
 
 Person clonedPerson = new Person();
-mapper.Map( person, clonedPerson );
+mapper.Map( personInstance, clonedPerson );
 ````
 
 
@@ -57,6 +57,6 @@ private class PersonDto
 }
 
 var mapper = new UltraMapper();
-PersonDto clonedPerson2 = mapper.Map<PersonDto>( person );
+PersonDto clonedPerson2 = mapper.Map<PersonDto>( personInstance );
 ````
 
