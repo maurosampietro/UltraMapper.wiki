@@ -107,7 +107,7 @@ var mapper = new UltraMapper( cfg =>
 
 ### Setting up a mapping manually
 
-If no convention can figure out the relation between to members, you can instruct UltraMapper about an unconventional mapping like this:
+If no convention can figure out the relation between two members, you can instruct UltraMapper about an unconventional mapping like this:
 
 ````c#
 public class SourceType
