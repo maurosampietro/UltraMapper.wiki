@@ -17,7 +17,7 @@ So, clearly, the best performant mapper is the one who is able to generate and e
 
 Even if it would make sense to benchmark the execution time only, it would not be fair to UltraMapper since it generates the mappings 'on demand', while executing the mapping, as soon as they are needed, with no explicit initialization/registration.
 
-Mainly for the above reason the following benchmarks include are the sum of the initialization time + execution time.
+Mainly for the above reason the following benchmarks show the sum of the initialization time + execution time.
 
 # **The Benchmarks**
 
