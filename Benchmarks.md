@@ -19,9 +19,16 @@ Even if it would make sense to benchmark the execution time only, it would not b
 
 Mainly for the above reason the following benchmarks include are the sum of the initialization time + execution time.
 
+# **The Benchmarks**
+
 I did not write the benchmarks. It's way too easy to craft specific test in order to show off as the best. 
-These benchamarks are provided by ExpressMapper.org, who already compared the most relevant mappers around.
+These benchamarks are provided by [ExpressMapper](http://expressmapper.org/), who already compared the most relevant mappers around.
 I only added UltraMapper to the list of compared mappers and included the initialization time in the bill.
 
 ![Graph](https://github.com/maurosampietro/UltraMapper/blob/master/graph0.PNG)
+
+Here AutoMapper, ValueInjecter (which are really slow) and TinyMapper (which can handle only unrealisticly naive scenarios) are removed to make room for the other mappers. 
+
 ![Graph](https://github.com/maurosampietro/UltraMapper/blob/master/graph1.PNG)
+
+### **Interpretation of the benchmarks**
