@@ -32,3 +32,15 @@ Here AutoMapper, ValueInjecter (which are really slow) and TinyMapper (which can
 ![Graph](https://github.com/maurosampietro/UltraMapper/blob/master/graph1.PNG)
 
 ### **Interpretation of the benchmarks**
+
+The purpose of these benchamarks is just to show UltraMapper has good performances. This is verified.
+
+UltraMapper shows up to be even faster that native code on complex scenarios (called L, XL, XXL). 
+How can it be possible? Because UltraMapper does things right. 
+
+It is not actually faster than native code but it is smart: if an object is referenced twice, it is mapped once, cached and this cached map referenced twice. This is called reference tracking and it really pays of in real world scenarios.
+
+In my opinion UltraMapper and AutoMapper (with PreserveReferences on, which slows it down even more) are the only two mappers capable of doing things right at the moment: the reference scheme in the object being mapped must be preserved!
+
+So, we could talk about performance all day long since it's really hard to compare apples with apples with all these mappers.. but what's the benefit of using something very fast at doing things wrong?!
+
