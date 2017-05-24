@@ -23,3 +23,5 @@ I did not write the benchmarks. It's way too easy to craft specific test in orde
 These benchamarks are provided by ExpressMapper.org, who already compared the most relevant mappers around.
 I only added UltraMapper to the list of compared mappers and included the initialization time in the bill.
 
+![Graph](https://github.com/maurosampietro/UltraMapper/blob/master/graph0.PNG)
+![Graph](https://github.com/maurosampietro/UltraMapper/blob/master/graph1.PNG)
