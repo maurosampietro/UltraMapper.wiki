@@ -4,15 +4,22 @@ While the initialization step is performed only once, the generated code is exec
 Of course, mappers will try to generate the minimal code needed to achieve the result.
 Lesser the code, better the performance.
 
-But is the best mapper the one who performed the execution step faster? Not really.
+But is the most performant mapper the one who performs the execution step faster? Not really.
 
 A mapper able to handle complex scenarios will have a more complex, and thus slower, initialization step.
 The more are the features a mapper provides, the slower its initialization step will be.
 
-The initialization step is so complex that the amount of time spent into this step will not be negligible even running the generated code millions of times.
+In facts, the initialization step is so complex that the amount of time it takes will not be negligible even running the generated code millions of times.
 
-Clearly, the best mapper is the one who executed the whole job (init+exec) in the shortest time.
-So it does make sense to benchmark not only the execution step, but the whole task.
+So, clearly, the best performant mapper is the one who is able to generate and execute the minimal code needed to map in the shortest time. It does not make sense to benchmark the execution step only.
 
-Moreover, tipically, mappers are implemented by strongly divididing their job into an initialization/registration step
-and the execution step, but UltraMapper does, since it generates the mappings 'on demand' as soon as they are needed.
+### **Comparing apples with apples**
+
+Even if it would make sense to benchmark the execution time only, it would not be fair to UltraMapper since it generates the mappings 'on demand', while executing the mapping, as soon as they are needed, with no explicit initialization/registration.
+
+Mainly for the above reason the following benchmarks include are the sum of the initialization time + execution time.
+
+I did not write the benchmarks. It's way too easy to craft specific test in order to show off as the best. 
+These benchamarks are provided by ExpressMapper.org, who already compared the most relevant mappers around.
+I only added UltraMapper to the list of compared mappers and included the initialization time in the bill.
+
