@@ -42,5 +42,5 @@ It is not actually faster than native code but it is smart: if an object is refe
 
 In my opinion UltraMapper and AutoMapper (with PreserveReferences on, which slows it down even more) are the only two mappers capable of doing things right at the moment: the reference scheme in the object being mapped must be preserved!
 
-So, we could talk about performance all day long since it's really hard to compare apples with apples with all these mappers.. but what's the benefit of using something very fast at doing things wrong?!
+So, we could talk about performance all day long but the question is... what's the benefit of using something very fast at doing things wrong?!
 
