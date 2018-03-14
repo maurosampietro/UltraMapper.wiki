@@ -25,14 +25,33 @@ You can extend this convention by adding other matching rules or built your own 
 
 ## Built-in Matching rules
 
-UltraMapper provides the following built-in matching rules: 
-* ExactNameMatching, 
-* PrefixMatching, 
-* SuffixMatching, 
-* TypeMatching, 
-* MethodMatching. 
+A matching rule determines if two class members can be paired to form a mapping.
 
-Of course, you can define your own matching rules.
+
+UltraMapper provides the following built-in matching rules: 
+* ExactNameMatching
+    Matches if two properties have the same name
+
+* PrefixMatching
+    Matches if (sourceName == prefix + targetName) or (targetName == prefix + sourceName)
+
+* SuffixMatching 
+    Matches if (sourceName == targetName + suffix) or (targetName == sourceName + suffix)
+
+* MethodMatching 
+    This is a basically a specialized Prefix Matching used to map between different member types (fields, properties, methods). 
+    Matches, for example, a property named PropertyA in the source object with a method called Set_PropertyA in the target object
+
+* TypeMatching 
+    Two properties match if the source type is of the same type 
+    or (optionally) implicitly/explicitly convertible to the target type.
+
+
+Of course, you can provide your custom matching rules.
+Depending on your custom rule you should implement either INameMatchingRule or ITypeMatchingRule
+
+
+
 
 Suppose you have the following to objects and you wanted to resolve mappings having specific prefixes or suffixes like 'DTO' you can do the following:
 
