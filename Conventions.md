@@ -23,7 +23,7 @@ mapper.Map( source, target );
 
 You can extend this convention by adding other matching rules or built your own convention from the ground up.
 
-##Built-in Matching rules
+## Built-in Matching rules
 
 UltraMapper provides the following built-in matching rules: 
 * ExactNameMatching, 
