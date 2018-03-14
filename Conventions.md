@@ -1,8 +1,8 @@
 In order to automatically associate properties between the source and the target object, UltraMapper relies on conventions.
 
-A convention is essentially composed of a set of rules that are evaluated in order to find out if two properties should be considered a mapping.
+A convention is essentially a set of rules that are evaluated in order to find out if two properties should be considered a mapping.
 
-The example above works by the means of the built-in default convention which defines a matching rule that automatically associates properties having the same name. By default ExactNameMatching is not case-sensitive but you can turn case sensitivity on like this:
+The default built-in convention defines a matching rule that automatically associates properties having the same name. By default ExactNameMatching is not case-sensitive but you can turn case sensitivity on like this:
 
 ````c#
 var config = new Configuration( cfg =>
@@ -23,7 +23,16 @@ mapper.Map( source, target );
 
 You can extend this convention by adding other matching rules or built your own convention from the ground up.
 
-UltraMapper provides the following built-in matching rules: ExactNameMatching, PrefixMatching, SuffixMatching, TypeMatching, MethodMatching. Of course, you can define your own matching rules.
+##Built-in Matching rules
+
+UltraMapper provides the following built-in matching rules: 
+* ExactNameMatching, 
+* PrefixMatching, 
+* SuffixMatching, 
+* TypeMatching, 
+* MethodMatching. 
+
+Of course, you can define your own matching rules.
 
 Suppose you have the following to objects and you wanted to resolve mappings having specific prefixes or suffixes like 'DTO' you can do the following:
 
