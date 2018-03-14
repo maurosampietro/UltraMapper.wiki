@@ -49,8 +49,7 @@ UltraMapper provides the following **built-in matching rules**:
 * **TypeMatching**:     
 
     Two properties match if the source type is of the same type 
-    or (optionally) implicitly/explicitly convertible to the target type.
-
+    or (optionally) implicitly/explicitly convertible to the target type.    
     This rule is usually used in combination with at least one name-checking rule to make sense.
 
 
