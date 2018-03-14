@@ -1,6 +1,6 @@
 In order to automatically associate members between source and target objects (ie: identify a mapping), UltraMapper relies on conventions.
 
-A convention is essentially composed of a set of rules and an evaluator capable of putting the outcome of each rule in relation in order to determine if they identify a valid mapping.
+A convention is essentially composed of a **set of rules** and an **evaluator** capable of putting the outcome of each rule in relation in order to determine if they identify a valid mapping.
 
 The default built-in convention defines a matching rule that automatically associates properties having the same name. By default ExactNameMatching is not case-sensitive but you can turn case sensitivity on like this:
 
