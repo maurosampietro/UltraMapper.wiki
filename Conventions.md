@@ -28,24 +28,25 @@ You can extend this convention by adding other matching rules or built your own 
 A matching rule determines if two class members can be paired to form a mapping.
 
 UltraMapper provides the following **built-in matching rules**: 
-* ExactNameMatching:    
+
+* **ExactNameMatching**:    
 
     Matches if two properties have the same name
 
-* PrefixMatching:    
+* **PrefixMatching**:    
 
     Matches if (sourceName == prefix + targetName) or (targetName == prefix + sourceName)
 
-* SuffixMatching:     
+* **SuffixMatching**:     
 
     Matches if (sourceName == targetName + suffix) or (targetName == sourceName + suffix)
 
-* MethodMatching:    
+* **MethodMatching**:    
 
     This is a basically a specialized Prefix Matching used to map between different member types (fields, properties, methods). 
     Matches, for example, a property named PropertyA in the source object with a method called Set_PropertyA in the target object
 
-* TypeMatching:     
+* **TypeMatching**:     
 
     Two properties match if the source type is of the same type 
     or (optionally) implicitly/explicitly convertible to the target type.
