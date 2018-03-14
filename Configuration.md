@@ -1,4 +1,5 @@
-The `Configuration` class holds information about convention resolved mapping, user-defined mappings and options.   
+The `Configuration` class holds information about convention resolved mapping, user-defined mappings and options.  
+ 
 Tipically, you configure UltraMapper directly while instantiating a mapper like this:
 
 ````c#
