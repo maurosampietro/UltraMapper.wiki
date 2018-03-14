@@ -92,7 +92,7 @@ Of course, you can provide your custom matching rules.
 Tipically, depending on your custom rule, you should implement either INameMatchingRule or ITypeMatchingRule.
 
 
-## Matching rule evaluator
+### Matching rule evaluator
 
 A convention can be composed of many MatchingRules, each one checking a different feature of a class member.
 
@@ -118,8 +118,4 @@ var config = new Configuration( cfg =>
 
 We can consider two members compliant to the convention if **ANY **of the three name-cheking rules match **AND **the type-checking rule match.
 
-The default matching rule evaluator groups matching rules by the feature they check and then consider the convention respected if for any grouped rules at least one matches.
-
-
- 
-
+The default matching rule evaluator groups matching rules by the feature they check and then consider the convention respected if for all groups at least one rule matches.
