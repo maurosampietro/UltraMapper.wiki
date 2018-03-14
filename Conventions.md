@@ -1,5 +1,3 @@
-Conventions:
-
 In order to automatically associate properties between the source and the target object, UltraMapper relies on conventions.
 A convention is essentially composed of a set of rules that are evaluated in order to find out if two properties should be considered a mapping.
 
