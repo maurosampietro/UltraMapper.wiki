@@ -64,7 +64,6 @@ public class Person
     public string EmailAddress { get; set; }
 }
 
-````c#
 public class PersonDto
 {
     public DateTime birthday { get; set; }
@@ -73,7 +72,6 @@ public class PersonDto
     public string EmailAddress { get; set; }
 }
 
-````c#
 var config = new Configuration( cfg =>
 {
     cfg.Conventions.GetOrAdd<DefaultConvention>( conventionConfig =>
