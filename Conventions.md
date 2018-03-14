@@ -23,12 +23,11 @@ mapper.Map( source, target );
 
 You can extend this convention by adding other matching rules or built your own convention from the ground up.
 
-## Built-in Matching rules
+## Matching rules
 
 A matching rule determines if two class members can be paired to form a mapping.
 
-
-UltraMapper provides the following built-in matching rules: 
+UltraMapper provides the following **built-in matching rules**: 
 * ExactNameMatching
     Matches if two properties have the same name
 
@@ -46,11 +45,7 @@ UltraMapper provides the following built-in matching rules:
     Two properties match if the source type is of the same type 
     or (optionally) implicitly/explicitly convertible to the target type.
 
-
-Of course, you can provide your custom matching rules.
-Depending on your custom rule you should implement either INameMatchingRule or ITypeMatchingRule
-
-
+    This rule is usually used in combination with at least one name-checking rule to make sense.
 
 
 Suppose you have the following to objects and you wanted to resolve mappings having specific prefixes or suffixes like 'DTO' you can do the following:
@@ -90,3 +85,41 @@ mapper.Map( source, target );
 ````
 
 To be considered a match, at least one rule must match.
+
+### Custom matching rules
+
+Of course, you can provide your custom matching rules.
+Tipically, depending on your custom rule, you should implement either INameMatchingRule or ITypeMatchingRule.
+
+
+## Matching rule evaluator
+
+A convention can be composed of many MatchingRules, each one checking a different feature of a class member.
+
+In order to determine if a group of rules identifies a match, and thus, a mapping, we need a mechanism capable of putting in relation the outcome of each rule.
+
+Consider the following configuration:
+
+````c#
+var config = new Configuration( cfg =>
+{
+    cfg.Conventions.GetOrAdd<DefaultConvention>( conventionConfig =>
+    {
+        conventionConfig.MatchingRules
+                        .GetOrAdd<ExactNameMatching>() //name-checking rule
+                        .GetOrAdd<PrefixNameMatching>() //name-checking rule
+                        .GetOrAdd<SuffixNameMatching>() //name-checking rule
+                        .GetOrAdd<TypeMatching>(); //type-checking rule
+        } );
+    } );
+} );
+
+````
+
+We can consider two members compliant to the convention if **ANY **of the three name-cheking rules match **AND **the type-checking rule match.
+
+The default matching rule evaluator groups matching rules by the feature they check and then consider the convention respected if for any grouped rules at least one matches.
+
+
+ 
+
