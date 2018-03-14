@@ -5,6 +5,13 @@ Tipically, you configure UltraMapper directly while instantiating a mapper like 
 var mapper = new UltraMapper( cfg =>{...} );
 ````
 
+You can also define a Configuration object and pass it to the UltraMapper constuctor:
+
+````c#
+var configuration = new Configuration( cfg =>{...} );
+var mapper = new UltraMapper( configuration );
+````
+
 ### Sharing the same configuration
 If you need to share the same configuration over multiple `UltraMapper` instances,  
 create a new `Configuration` instance and then pass it to the mappers.
