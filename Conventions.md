@@ -28,7 +28,7 @@ You can extend this convention by adding other matching rules or built your own 
 A matching rule determines if two class members can be paired to form a mapping.
 
 UltraMapper provides the following **built-in matching rules**: 
-* ExactNameMatching
+* ExactNameMatching    
     Matches if two properties have the same name
 
 * PrefixMatching
