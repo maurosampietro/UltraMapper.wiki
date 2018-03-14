@@ -43,7 +43,7 @@ UltraMapper provides the following **built-in matching rules**:
 
 * **MethodMatching**:    
 
-    This is a basically a specialized Prefix Matching used to map between different member types (fields, properties, methods). 
+    This is a basically a specialized PrefixMatching used to map between different member types (fields, properties, methods). 
     Matches, for example, a property named PropertyA in the source object with a method called Set_PropertyA in the target object
 
 * **TypeMatching**:     
