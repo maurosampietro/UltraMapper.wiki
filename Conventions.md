@@ -23,7 +23,7 @@ mapper.Map( source, target );
 
 You can extend this convention by adding other matching rules or built your own convention from the ground up.
 
-## Matching rules
+### Matching rules
 
 A matching rule determines if two class members can be paired to form a mapping.
 
