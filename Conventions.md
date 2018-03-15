@@ -5,6 +5,9 @@ UltraMapper provides the following **built-in conventions**:
 * **DefaultConvention**:    
     
     Each source object's member is tested against each target object's member.
+    
+    By the default only public properties are taken into account for mappings resolution, both on source and target objects.    
+    By default the only matching rule is to find members having the same name ignoring text-casing.     
 
     The default configuration looks like this: 
     
@@ -26,13 +29,7 @@ UltraMapper provides the following **built-in conventions**:
           conv.MatchingRules.GetOrAdd<ExactNameMatching>( rule => rule.IgnoreCase = true );  
       } );
   } );
-````
-    
-    Each source object's member is tested against each target object's member.
-
-    The default configuration looks like this: By the default only public properties are taken into account for mappings resolution, both on source and target objects.    
-    By default the only matching rule is to find members having the same name ignoring text-casing.     
-   
+````    
 
 * **ProjectionConvention**:
 
