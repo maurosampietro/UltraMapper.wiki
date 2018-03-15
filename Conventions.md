@@ -4,7 +4,7 @@ A convention is essentially composed of a **set of rules** and an **evaluator** 
 
 UltraMapper provides the following **built-in conventions**:
 
-* **DefaultConvention**:
+* **DefaultConvention**:    
     Defines a matching rule that automatically associates properties having the same name.    
     By the default only public properties are taken into account in order to identify mappings.
     
