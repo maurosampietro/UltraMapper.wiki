@@ -11,15 +11,15 @@ UltraMapper provides the following **built-in conventions**:
     You can edit those defaults like this:
 
 ````c#
-    this.Conventions = new MappingConventions( cfg =>
-    {
-        cfg.GetOrAdd<DefaultConvention>( conv =>
-        {
-            conv.SourceMemberProvider.IgnoreFields = false;
-            conv.SourceMemberProvider.IgnoreNonPublicMembers = false;
-            conv.SourceMemberProvider.IgnoreMethods = false;
-        } );
-    } );
+   this.Conventions = new MappingConventions( cfg =>
+   {
+       cfg.GetOrAdd<DefaultConvention>( conv =>
+       {
+           conv.SourceMemberProvider.IgnoreFields = false;
+           conv.SourceMemberProvider.IgnoreNonPublicMembers = false;
+           conv.SourceMemberProvider.IgnoreMethods = false;
+       } );
+   } );
 ````
 
 * **ProjectionConvention**:
