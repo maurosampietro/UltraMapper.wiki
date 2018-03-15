@@ -2,22 +2,30 @@ In order to automatically associate members between source and target objects (i
 
 A convention is essentially composed of a **set of rules** and an **evaluator** capable of putting the outcome of each rule in relation in order to determine if they identify a valid mapping.
 
+
+
 UltraMapper provides the following **built-in conventions**:
 
 * **DefaultConvention**:    
-    Defines a matching rule that automatically associates properties having the same name.    
-    By the default only public properties are taken into account in order to identify mappings.
+    By default defines a matching rule that automatically associates properties having the same name and ignoring text-casing.    
+    By the default only public properties are taken into account for mappings resolution, both on source and target objects.
     
-    You can edit those defaults like this:
-
 ````c#
   this.Conventions = new MappingConventions( cfg =>
   {
       cfg.GetOrAdd<DefaultConvention>( conv =>
       {
-          conv.SourceMemberProvider.IgnoreFields = false;
-          conv.SourceMemberProvider.IgnoreNonPublicMembers = false;
-          conv.SourceMemberProvider.IgnoreMethods = false;
+          conv.SourceMemberProvider.IgnoreProperties = false;
+          conv.SourceMemberProvider.IgnoreFields = true;
+          conv.SourceMemberProvider.IgnoreNonPublicMembers = true;
+          conv.SourceMemberProvider.IgnoreMethods = true;
+
+          conv.TargetMemberProvider.IgnoreProperties = false;
+          conv.TargetMemberProvider.IgnoreFields = true;
+          conv.TargetMemberProvider.IgnoreNonPublicMembers = true;
+          conv.TargetMemberProvider.IgnoreMethods = true;
+
+          conv.MatchingRules.GetOrAdd<ExactNameMatching>( rule => rule.IgnoreCase = true );  
       } );
   } );
 ````
