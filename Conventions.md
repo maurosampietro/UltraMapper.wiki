@@ -1,14 +1,12 @@
 In order to automatically associate members between source and target objects (ie: identify a mapping), UltraMapper relies on conventions.
 
-A convention is essentially composed of a **set of rules** and an **evaluator** capable of putting the outcome of each rule in relation in order to determine if they identify a valid mapping.
-
-
-
 UltraMapper provides the following **built-in conventions**:
 
 * **DefaultConvention**:    
-    By default defines a matching rule that automatically associates properties having the same name and ignoring text-casing.    
-    By the default only public properties are taken into account for mappings resolution, both on source and target objects.
+    
+    Each source object's member is tested against each target object's member.
+
+    The default configuration looks like this: 
     
 ````c#
   this.Conventions = new MappingConventions( cfg =>
@@ -29,6 +27,9 @@ UltraMapper provides the following **built-in conventions**:
       } );
   } );
 ````
+
+    * By the default only public properties are taken into account for mappings resolution, both on source and target objects.
+    * By default the only matching rule is to find members having the same name ignoring text-casing.    
 
 * **ProjectionConvention**:
 
