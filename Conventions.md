@@ -81,6 +81,7 @@ UltraMapper provides the following **built-in conventions**:
     } );
 
     var orderDto = mapper.Map<OrderDto>( order );
+
     Assert.IsEqual( order.Customer.Name == orderDto.CustomerName );
     Assert.IsEqual( order.Product.Price == orderDto.ProductPrice );
 ````    
