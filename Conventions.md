@@ -32,26 +32,8 @@ UltraMapper provides the following **built-in conventions**:
 
 * **ProjectionConvention**:
 
- By default ExactNameMatching is not case-sensitive but you can turn case sensitivity on like this:
+You can edit this convention by adding other matching rules or built your own convention from the ground up implementing IMappingConvention interface.
 
-````c#
-var config = new Configuration( cfg =>
-{
-    cfg.Conventions.GetOrAdd<DefaultConvention>( conventionConfig =>
-    {
-        conventionConfig.MatchingRules.GetOrAdd<ExactNameMatching>( ruleConfig =>
-        {
-            ruleConfig.IgnoreCase = false;
-        } );
-    } );
-} );
-
-var mapper = new Mapper( config );
-mapper.Map( source, target );
-
-````
-
-You can extend this convention by adding other matching rules or built your own convention from the ground up.
 
 ### Matching rules
 
