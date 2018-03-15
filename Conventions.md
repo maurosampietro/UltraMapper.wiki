@@ -28,8 +28,8 @@ UltraMapper provides the following **built-in conventions**:
   } );
 ````
 
-    * By the default only public properties are taken into account for mappings resolution, both on source and target objects.
-    * By default the only matching rule is to find members having the same name ignoring text-casing.    
+* By the default only public properties are taken into account for mappings resolution, both on source and target objects.
+* By default the only matching rule is to find members having the same name ignoring text-casing.    
 
 * **ProjectionConvention**:
 
