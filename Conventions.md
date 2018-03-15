@@ -59,9 +59,7 @@ UltraMapper provides the following **built-in conventions**:
        public decimal ProductPrice { get; set; }
     }
 ````
-
     This convention will flatten and resolve like this:
-
 ````c#
     var order = new Order
     {
@@ -86,7 +84,6 @@ UltraMapper provides the following **built-in conventions**:
     Assert.IsEqual( order.Customer.Name == orderDto.CustomerName );
     Assert.IsEqual( order.Product.Price == orderDto.ProductPrice );
 ````    
-
 You can edit this conventions by adding other matching rules or built your own convention from the ground up implementing IMappingConvention interface.
 
 
