@@ -30,9 +30,64 @@ UltraMapper provides the following **built-in conventions**:
   } );
 ````    
 
-* **ProjectionConvention**:
+* **ProjectionConvention**:     
 
-You can edit this convention by adding other matching rules or built your own convention from the ground up implementing IMappingConvention interface.
+    Enables flattening.
+    Consider the following classes:    
+
+````c#
+    private class Customer
+    {
+        public string Name { get; set; }
+    }
+
+    private class Product
+    {
+        public decimal Price { get; set; }
+        public string Name { get; set; }
+    }
+
+    private class Order
+    {
+        public Customer Customer { get; set; }
+        public Product Product { get; set; }
+    }
+
+    private class OrderDto
+    {
+       public string CustomerName { get; set; }
+       public decimal ProductPrice { get; set; }
+    }
+````
+
+    This convention will flatten and resolve like this:
+
+````c#
+    var order = new Order
+    {
+        Customer = new Customer
+        {
+            Name = "George Costanza"
+        },
+
+        Product = new Product
+        {
+            Name = "Bosco",
+            Price = 4.99m
+        }
+    };
+
+    var mapper = new Mapper( cfg =>
+    {
+        cfg.Conventions.GetOrAdd<ProjectionConvention>();
+    } );
+
+    var orderDto = mapper.Map<OrderDto>( order );
+    Assert.IsEqual( order.Customer.Name == orderDto.CustomerName );
+    Assert.IsEqual( order.Product.Price == orderDto.ProductPrice );
+````    
+
+You can edit this conventions by adding other matching rules or built your own convention from the ground up implementing IMappingConvention interface.
 
 
 ### Matching rules
