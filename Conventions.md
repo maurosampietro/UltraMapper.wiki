@@ -20,12 +20,7 @@ UltraMapper provides the following **built-in conventions**:
             conv.SourceMemberProvider.IgnoreMethods = false;
         } );
     } );
-````
-
-
-
-
-
+    ````
 
 * **ProjectionConvention**:
 
