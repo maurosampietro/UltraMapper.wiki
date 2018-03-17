@@ -1,4 +1,4 @@
-The `Configuration` class holds information about convention resolved mapping, user-defined mappings and options.  
+The `Configuration` class holds information about mappings and their options.  
  
 Tipically, you configure UltraMapper directly while instantiating a mapper like this:
 
@@ -77,7 +77,7 @@ In the above example an hypothetical `Option1` is enabled globally. This **affec
 * **CollectionMappingStrategies** (Available globally, type-mapping and member-mapping level):    
 
     CollectionMappingStrategies are taken into account if `ReferenceMappingStrategy` is set to `USE_TARGET_INSTANCE_IF_NOT_NULL`.   
-    In all the cases, we keep using the exactly the reference available on the target. 
+    In all the cases, we keep using exactly the same reference available on the target. 
 
     - if set to `MERGE`, each item of the source collection will be added to the target collection.
 
@@ -130,7 +130,7 @@ public class TargetType
 
 var mapper = new UltraMapper( cfg =>
 {
-    cfg.MapTypes<TestType, TestType>()
+    cfg.MapTypes<SourceType, TargetType>()
        .MapMember( s => s.SourceList, t => TargetList )        
 } );
 ````
