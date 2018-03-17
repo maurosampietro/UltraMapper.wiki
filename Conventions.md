@@ -4,7 +4,7 @@ UltraMapper provides the following **built-in conventions**:
 
 * **DefaultConvention**:    
     
-    Each source object's member is tested against each target object's member.
+    Each source object's member is tested against each target object's member.     
     Each member pair is tested against a set of rules.    
     A mapping is formed when a pair of member satisfies the set of rules.
 
