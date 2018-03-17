@@ -184,6 +184,6 @@ var config = new Configuration( cfg =>
 
 ````
 
-We can consider two members compliant to the convention if **ANY **of the three name-cheking rules match **AND **the type-checking rule match.
+We can consider two members compliant to the convention if **ANY **of the three name-cheking rules match **AND **the type-checking rule matches.
 
 The default matching rule evaluator groups matching rules by the feature they check and then consider the convention respected if for all groups at least one rule matches.
