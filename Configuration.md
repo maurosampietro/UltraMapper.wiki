@@ -111,16 +111,18 @@ var mapper = new UltraMapper( cfg =>
 } );
 ````
 
+Custom converters can be applied at type or member level.
+
 
 
 ### Setting up a mapping manually
 
-If no convention can figure out the relation between two members, you can instruct UltraMapper about an unconventional mapping like this:
+In case no convention can figure out the relation between two members, you can set up a mapping manually like this:
 
 ````c#
 public class SourceType
 {
-    public List<int> SourceList{ get; set; }
+    public IEnumerable<int> SourceCollection{ get; set; }
 }
 
 public class TargetType
@@ -131,7 +133,7 @@ public class TargetType
 var mapper = new UltraMapper( cfg =>
 {
     cfg.MapTypes<SourceType, TargetType>()
-       .MapMember( s => s.SourceList, t => TargetList )        
+       .MapMember( s => s.SourceCollection, t => TargetList )        
 } );
 ````
 
