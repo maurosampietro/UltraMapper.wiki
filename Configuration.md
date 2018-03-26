@@ -122,6 +122,3 @@ var mapper = new Mapper( cfg =>
        .MapMember( s => s.SourceCollection, t => TargetList )        
 } );
 ````
-
-### Ignoring members
-
