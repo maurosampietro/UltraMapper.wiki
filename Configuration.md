@@ -13,20 +13,6 @@ var configuration = new Configuration( cfg =>{...} );
 var mapper = new UltraMapper( configuration );
 ````
 
-### Sharing the same configuration
-If you need to share the same configuration over multiple `UltraMapper` instances,  
-create a new `Configuration` instance and then pass it to the mappers.
-
-This way you will avoid the need to process, build and compile each mapping multiple times.
-
-````c#
-var configuration = new Configuration( cfg =>{...} );
-
-var mapper1 = new UltraMapper( configuration );
-var mapper2 = new UltraMapper( configuration );
-````
-
-
 ### Configuration override mechanism
 
 UltraMapper provides 3 layers of configuration:
