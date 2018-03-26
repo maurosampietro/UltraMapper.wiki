@@ -12,7 +12,6 @@ You can also define a Configuration object and pass it to the UltraMapper constu
 var configuration = new Configuration( cfg =>{...} );
 var mapper = new UltraMapper( configuration );
 ````
-
 ### Configuration override mechanism
 
 UltraMapper provides 3 layers of configuration:
