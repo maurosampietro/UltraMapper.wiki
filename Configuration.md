@@ -3,14 +3,14 @@ The `Configuration` class holds information about mappings and their options.
 Tipically, you configure UltraMapper directly while instantiating a mapper like this:
 
 ````c#
-var mapper = new UltraMapper( cfg =>{...} );
+var mapper = new Mapper( cfg =>{...} );
 ````
 
 You can also define a Configuration object and pass it to the UltraMapper constuctor:
 
 ````c#
 var configuration = new Configuration( cfg =>{...} );
-var mapper = new UltraMapper( configuration );
+var mapper = new Mapper( configuration );
 ````
 ### Configuration override mechanism
 
@@ -25,7 +25,7 @@ UltraMapper provides 3 layers of configuration:
 ### Setting and overriding an option
 
 ````c#
-var mapper = new UltraMapper( cfg =>
+var mapper = new Mapper( cfg =>
 {
     cfg.Option1 = true;
 
@@ -91,7 +91,7 @@ For example mapping from `bool` to `string` will yield 'True' or 'False', by def
 you can override this behavior to yield, for example, '1' or '0' by providing a custom converter like this:
 
 ````c#
-var mapper = new UltraMapper( cfg =>
+var mapper = new Mapper( cfg =>
 {
     cfg.MapTypes<bool, string>( b => b ? "1" : "0" );       
 } );
@@ -116,7 +116,7 @@ public class TargetType
     public List<int> TargetList{ get; set; }
 }
 
-var mapper = new UltraMapper( cfg =>
+var mapper = new Mapper( cfg =>
 {
     cfg.MapTypes<SourceType, TargetType>()
        .MapMember( s => s.SourceCollection, t => TargetList )        
