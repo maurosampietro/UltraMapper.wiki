@@ -33,7 +33,7 @@ Here AutoMapper, ValueInjecter (which are really slow) and TinyMapper (which can
 
 ### **Interpretation of the benchmarks**
 
-The purpose of these benchamarks is just to show UltraMapper has good performances. This is verified.
+The purpose of these benchmarks is just to show UltraMapper has good performances. This is verified.
 
 UltraMapper shows up to be even faster that native code on complex scenarios (called L, XL, XXL). 
 How can it be possible? Because UltraMapper does things right. 
