@@ -25,14 +25,14 @@ Person personInstance = new Person()
 
 ## Cloning
 
-To create a copy of an instance:
+To create a copy of the instance:
 
 ````c#
 var mapper = new UltraMapper();
 Person clonedPerson = mapper.Map( personInstance );
 ````
 
-To copy onto an existing instance:
+To copy (overwrite/update) values onto an existing instance:
 
 ````c#
 var mapper = new UltraMapper();
