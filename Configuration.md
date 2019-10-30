@@ -77,6 +77,8 @@ This **affects any type-mapping and member-mapping**.
 
         - each target item non existing in the source collection is removed.
 
+    - if set to `INHERIT`, this option is inherited from the parent mapping.
+
 * **Ignore** (Available at member-mapping level):    
 
     - If set to 'True' the mapping is not taken into account
