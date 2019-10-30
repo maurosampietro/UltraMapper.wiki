@@ -8,7 +8,7 @@ UltraMapper provides the following **built-in conventions**:
     Each member pair is tested against a set of rules.    
     A mapping is formed when a pair of members satisfies the set of rules.
 
-    By default only public properties are taken into account for mappings resolution, both on source and target objects and the only matching rule is to find members having the same name ignoring text-casing.     
+    By default only public properties are taken into account for mappings resolution, both on source and target objects and the only matching rule is to find members having the same name, ignoring text-casing.     
 
     The default configuration looks like this: 
     
