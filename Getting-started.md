@@ -18,8 +18,8 @@ Person personInstance = new Person()
 {
     FirstName = "Mauro",
     LastName = "Sampietro",
-    Height = 165.5, //cm
-    Weight = 67.0,  //kg
+    Height = 178.0, //cm
+    Weight = 67.0, //kg
 };
 ````
 
