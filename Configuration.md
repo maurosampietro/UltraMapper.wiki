@@ -53,16 +53,16 @@ This **affects any type-mapping and member-mapping**.
 
 * if set to False, user-defined and convention resolved mappings are taken into account. (Convention are enabled)   
 
-* **ReferenceMappingStrategy** (Available globally, type-mapping and member-mapping level):    
+* **ReferenceBehavior** (Available globally, type-mapping and member-mapping level):    
 
     - if set to `CREATE_NEW_INSTANCE`, each time a reference type is encountered, a new instance of that type 
       is created and mapped, even if the target instance is not null.     
 
     - If set to `USE_TARGET_INSTANCE_IF_NOT_NULL` a new instance of the type is created only if the reference is `NULL`.  
 
-* **CollectionMappingStrategies** (Available globally, type-mapping and member-mapping level):    
+* **CollectionBehavior** (Available globally, type-mapping and member-mapping level):    
 
-    CollectionMappingStrategies are taken into account if `ReferenceMappingStrategy` is set to `USE_TARGET_INSTANCE_IF_NOT_NULL`.   
+    CollectionBehaviors are taken into account if `ReferenceMappingStrategy` is set to `USE_TARGET_INSTANCE_IF_NOT_NULL`.   
     In all the cases, we keep using exactly the same reference available on the target. 
 
     - if set to `MERGE`, each item of the source collection will be added to the target collection.
