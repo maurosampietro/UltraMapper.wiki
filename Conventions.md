@@ -61,7 +61,9 @@ UltraMapper provides the following **built-in conventions**:
        public decimal ProductPrice { get; set; }
     }
 ````
+
     This convention will flatten and resolve like this:
+
 ````c#
     var order = new Order
     {
